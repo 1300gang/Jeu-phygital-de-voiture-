@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan & Race</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div id="ui-container">
+        <!-- Step 1: Scanner -->
+        <div id="scanner-screen" class="screen">
+            <h1>Numérisez votre voiture</h1>
+            <div id="video-container">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="scanner-canvas"></canvas>
+                <div id="scanner-overlay">
+                    <div class="corner top-left"></div>
+                    <div class="corner top-right"></div>
+                    <div class="corner bottom-left"></div>
+                    <div class="corner bottom-right"></div>
+                    <div class="target-box"></div>
+                </div>
+            </div>
+            <div id="status">En attente des 4 QR codes...</div>
+            <button id="capture-btn" disabled>Capturer</button>
+            <p><a href="template.html" target="_blank" style="color: #aaa;">Télécharger le patron à colorier</a></p>
+        </div>
+
+        <!-- Step 2: Register/Lobby -->
+        <div id="lobby-screen" class="screen" style="display: none;">
+            <h1>Enregistrement</h1>
+            <div id="preview-container">
+                <canvas id="car-preview-canvas"></canvas>
+            </div>
+            <input type="text" id="nickname" placeholder="Votre pseudo">
+            <div id="stats-info"></div>
+            <button id="join-btn">Rejoindre la course</button>
+        </div>
+
+        <!-- Step 3: Game -->
+        <div id="game-screen" class="screen" style="display: none;">
+            <div id="game-container"></div>
+            <div id="game-ui">
+                <div id="speedometer">Vitesse: 0</div>
+                <div id="leaderboard"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="models/carModels.js"></script>
+    <script src="js/scanner.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

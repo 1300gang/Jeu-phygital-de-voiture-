@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Template Scan & Race</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f0f0f0; }
+        .page { background: white; width: 210mm; min-height: 297mm; padding: 20mm; margin: 10mm auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        #template {
+            width: 512px;
+            height: 512px;
+            border: 2px solid black;
+            margin: 20px auto;
+            position: relative;
+            background: #fff;
+        }
+        .qr {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+        }
+        .top-left { top: 0; left: 0; }
+        .top-right { top: 0; right: 0; }
+        .bottom-left { bottom: 0; left: 0; }
+        .bottom-right { bottom: 0; right: 0; }
+        .car-outline {
+            position: absolute;
+            top: 80px;
+            left: 80px;
+            right: 80px;
+            bottom: 80px;
+            border: 2px dashed #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .instructions { max-width: 600px; margin: 40px auto; text-align: left; line-height: 1.6; }
+        .color-box { display: inline-block; width: 20px; height: 20px; vertical-align: middle; margin-right: 10px; border: 1px solid #000; }
+        button { padding: 10px 20px; font-size: 18px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; }
+        @media print { button { display: none; } .page { margin: 0; box-shadow: none; } }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <h1>Patron de Personnalisation - Scan & Race</h1>
+        <p>Imprimez ce patron et coloriez votre voiture !</p>
+
+        <div id="template">
+            <img class="qr top-left" src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=sport" alt="QR">
+            <img class="qr top-right" src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=sport" alt="QR">
+            <img class="qr bottom-left" src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=sport" alt="QR">
+            <img class="qr bottom-right" src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=sport" alt="QR">
+            <div class="car-outline">
+                DESSINEZ VOTRE VOITURE ICI
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>Comment ça marche ?</h3>
+            <ol>
+                <li><strong>Coloriez :</strong> Utilisez vos couleurs préférées dans la zone centrale.
+                    <ul>
+                        <li><div class="color-box" style="background: red;"></div><strong>Rouge :</strong> Boost la Vitesse maximale.</li>
+                        <li><div class="color-box" style="background: green;"></div><strong>Vert :</strong> Améliore la Maniabilité.</li>
+                        <li><div class="color-box" style="background: blue;"></div><strong>Bleu :</strong> Augmente l'Accélération.</li>
+                    </ul>
+                </li>
+                <li><strong>Scannez :</strong> Retournez sur le jeu et présentez votre dessin devant la caméra.</li>
+                <li><strong>Jouez :</strong> Votre voiture apparaîtra en 3D avec vos couleurs et vos stats !</li>
+            </ol>
+            <p><i>Note : Assurez-vous que les 4 QR codes dans les coins sont bien visibles pour le scanner.</i></p>
+        </div>
+
+        <button onclick="window.print()">Imprimer le patron</button>
+    </div>
+</body>
+</html>
